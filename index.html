@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta
+      name="description"
+      content="A quiet place for a little perspective. Find a Bible verse for the moment you're in."
+    />
+    <title>Mr Othniel — a little light for today</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="Borderless home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 5v26M5 18h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="18" cy="18" r="13.2" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </span>
+          <span class="brand-name">borderless<span>.</span></span>
+        </a>
+
+        <p class="nav-label">YOUR SPACE</p>
+        <nav class="primary-nav">
+          <button class="nav-item is-active" data-view="today" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" /><path d="M9 20v-6h6v6" /></svg>
+            <span>Today</span>
+          </button>
+          <button class="nav-item" data-view="saved" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z" /></svg>
+            <span>Saved verses</span>
+            <span class="saved-count" id="saved-count">0</span>
+          </button>
+        </nav>
+
+        <p class="nav-label collections-label">EXPLORE BY FEELING</p>
+        <nav class="topic-nav" aria-label="Verse categories">
+          <button class="topic-item" data-topic="Peace" type="button"><span class="topic-dot peace"></span>Peace</button>
+          <button class="topic-item" data-topic="Courage" type="button"><span class="topic-dot courage"></span>Courage</button>
+          <button class="topic-item" data-topic="Hope" type="button"><span class="topic-dot hope"></span>Hope</button>
+          <button class="topic-item" data-topic="Gratitude" type="button"><span class="topic-dot gratitude"></span>Gratitude</button>
+          <button class="topic-item" data-topic="Love" type="button"><span class="topic-dot love"></span>Love</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-sparkle" aria-hidden="true">✳</span>
+          <p>Take what you need.<br />Come back whenever.</p>
+        </div>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>A moment for you</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none"><path d="M18 5v26M5 18h26" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><circle cx="18" cy="18" r="13.2" stroke="currentColor" stroke-width="1.5" /></svg>
+            </span>
+            <span class="brand-name">borderless<span>.</span></span>
+          </div>
+          <p class="topbar-date" id="today-date"></p>
+          <button class="quiet-button" id="surprise-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5" /><path d="M4 4v4.5h4.5M12 8v4l2.8 1.8" /></svg>
+            <span>Surprise me</span>
+          </button>
+        </header>
+
+        <section class="content-wrap" aria-live="polite">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> MR ADEDAMOLA ARISE AND SHINE</p>
+              <h1 id="page-title">A little light<br /><em>for today.</em></h1>
+              <p class="intro" id="page-intro">Words to meet you where you are, and carry you a little further.</p>
+            </div>
+            <div class="day-mark" aria-hidden="true">
+              <span class="day-mark-number" id="day-number"></span>
+              <span class="day-mark-label">A NEW<br />DAY</span>
+            </div>
+          </div>
+
+          <nav class="mobile-topics" aria-label="Explore verses by feeling">
+            <button class="mobile-topic" data-topic="Peace" type="button"><span class="topic-dot peace"></span>Peace</button>
+            <button class="mobile-topic" data-topic="Courage" type="button"><span class="topic-dot courage"></span>Courage</button>
+            <button class="mobile-topic" data-topic="Hope" type="button"><span class="topic-dot hope"></span>Hope</button>
+            <button class="mobile-topic" data-topic="Gratitude" type="button"><span class="topic-dot gratitude"></span>Gratitude</button>
+            <button class="mobile-topic" data-topic="Love" type="button"><span class="topic-dot love"></span>Love</button>
+          </nav>
+
+          <article class="verse-card" aria-labelledby="verse-reference">
+            <div class="card-art" aria-hidden="true">
+              <div class="art-sun"></div>
+              <div class="art-hill art-hill-back"></div>
+              <div class="art-hill art-hill-front"></div>
+              <div class="art-grain"></div>
+            </div>
+            <div class="verse-card-inner">
+              <div class="card-topline">
+                <span class="verse-kicker"><span class="mini-sparkle">✳</span> YOUR MOMENT OF REFLECTION</span>
+                <button class="icon-button bookmark-button" id="bookmark-button" type="button" aria-label="Save this verse" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5.3A1.8 1.8 0 0 1 8.3 3.5h7.4a1.8 1.8 0 0 1 1.8 1.8v15.2L12 17l-5.5 3.5V5.3Z" /></svg>
+                </button>
+              </div>
+              <div class="verse-copy">
+                <span class="opening-quote" aria-hidden="true">“</span>
+                <p class="verse-text" id="verse-text"></p>
+                <div class="verse-attribution">
+                  <span class="attribution-line"></span>
+                  <p id="verse-reference"></p>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <span class="category-pill" id="verse-category"></span>
+                <div class="card-actions">
+                  <button class="text-action" id="copy-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>
+                    <span>Copy</span>
+                  </button>
+                  <button class="text-action" id="share-button" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.6 6.8-4.2m-6.8 7 6.8 4.2" /></svg>
+                    <span>Share</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="reflection-row">
+            <div class="reflection-prompt">
+              <span class="prompt-icon" aria-hidden="true">✳</span>
+              <p><strong>Carry this with you.</strong> Take a breath. Let the words settle in.</p>
+            </div>
+            <div class="verse-controls">
+              <span class="verse-count" id="verse-count"></span>
+              <button class="arrow-button" id="previous-button" type="button" aria-label="Previous verse">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 18-6-6 6-6" /></svg>
+              </button>
+              <button class="arrow-button arrow-next" id="next-button" type="button" aria-label="Next verse">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+
+          <section class="bottom-note" aria-label="A gentle reminder">
+            <span class="bottom-note-line"></span>
+            <p>There is no rush. You are right where you need to be.</p>
+            <span class="bottom-note-line"></span>
+          </section>
+          <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
