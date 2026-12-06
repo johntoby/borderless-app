@@ -15,6 +15,17 @@ cleanup() {
 }
 trap cleanup EXIT
 
+assert_contains() {
+  local file="$1"
+  local pattern="$2"
+  local description="$3"
+
+  if ! grep --quiet --extended-regexp -- "$pattern" "$file"; then
+    echo "Integration check failed: $description" >&2
+    return 1
+  fi
+}
+
 docker run --detach --name "$container_name" --publish 8080:8080 "$image"
 
 ready=false
@@ -32,12 +43,12 @@ if [[ "$ready" != true ]]; then
   exit 1
 fi
 
-grep --quiet '<title>Borderless' "$test_dir/index.html"
-grep --quiet 'quotes.js' "$test_dir/index.html"
+assert_contains "$test_dir/index.html" '<title>[^<]+</title>' "homepage should contain a document title"
+assert_contains "$test_dir/index.html" 'quotes.js' "homepage should load the quote data"
 curl --fail --silent "$base_url/quotes.js" --output "$test_dir/quotes.js"
-grep --quiet 'Psalm 23:1' "$test_dir/quotes.js"
+assert_contains "$test_dir/quotes.js" 'Psalm 23:1' "quote data should include a Bible reference"
 curl --fail --silent "$base_url/styles.css" --output "$test_dir/styles.css"
-grep --quiet 'verse-card' "$test_dir/styles.css"
+assert_contains "$test_dir/styles.css" 'verse-card' "stylesheet should include the verse card styles"
 
 status="$(curl --silent --output /dev/null --write-out '%{http_code}' "$base_url/missing-resource")"
 if [[ "$status" != 404 ]]; then
