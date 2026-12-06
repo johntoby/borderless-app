@@ -40,7 +40,7 @@ jobs:
           tags: |
             type=ref,event=branch
             type=ref,event=tag
-            type=sha,prefix=sha-
+            type=sha,prefix=sha-,format=long
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Scan Docker configuration
@@ -117,6 +117,15 @@ jobs:
           envs: IMAGE_NAME,IMAGE_TAG,DOCKERHUB_TOKEN
           script: |
             set -e
+            export DOCKER_CONFIG="$(mktemp -d)"
+            cleanup_docker_config() {
+              if [ -f "$DOCKER_CONFIG/config.json" ]; then
+                docker logout
+              fi
+              rm -f "$DOCKER_CONFIG/config.json"
+              rmdir "$DOCKER_CONFIG"
+            }
+            trap cleanup_docker_config EXIT
             printf '%s' "$DOCKERHUB_TOKEN" | docker login --username johntoby --password-stdin
             docker pull "$IMAGE_NAME:$IMAGE_TAG"
             if docker container inspect borderless-app >/dev/null 2>&1; then
@@ -127,4 +136,3 @@ jobs:
               --restart unless-stopped \
               --publish 80:8080 \
               "$IMAGE_NAME:$IMAGE_TAG"
-            docker logout
